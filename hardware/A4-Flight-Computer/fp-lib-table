@@ -10,4 +10,5 @@
 	(lib (name "ECS__327_9_34QS_TR") (type "KiCad") (uri "${KIPRJMOD}/component-library/ECS__327_9_34QS_TR") (options "") (descr ""))
 	(lib (name "TSX_3225_16_0000MF18X_AC0") (type "KiCad") (uri "${KIPRJMOD}/component-library/TSX_3225_16_0000MF18X_AC0") (options "") (descr ""))
 	(lib (name "SMTB_0927_TW_R") (type "KiCad") (uri "${KIPRJMOD}/component-library/SMTB_0927_TW_R") (options "") (descr ""))
+	(lib (name "MS561101BA03_50") (type "KiCad") (uri "${KIPRJMOD}/component-library/MS561101BA03_50") (options "") (descr ""))
 )

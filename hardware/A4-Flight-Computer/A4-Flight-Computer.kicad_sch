@@ -6656,16 +6656,6 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 40.64) (xy 158.75 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "13de2016-1d05-45e7-98de-957362b79cb1")
-	)
-	(wire
-		(pts
 			(xy 97.79 185.42) (xy 97.79 186.69)
 		)
 		(stroke
@@ -6843,16 +6833,6 @@
 			(type default)
 		)
 		(uuid "257fd5c7-2dc3-4302-b682-23405ed1a598")
-	)
-	(wire
-		(pts
-			(xy 92.71 97.79) (xy 107.95 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2693db48-9701-4062-b0be-4a289b1646da")
 	)
 	(wire
 		(pts
@@ -9184,16 +9164,6 @@
 		)
 		(uuid "7e24758c-1f39-4b6d-adbd-461356684d96")
 	)
-	(label "BMP_INT"
-		(at 107.95 97.79 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "812af5a7-09c4-42cb-a31a-164fc9214684")
-	)
 	(label "LSE_OUT"
 		(at 27.94 115.57 0)
 		(effects
@@ -9353,16 +9323,6 @@
 			(justify left bottom)
 		)
 		(uuid "bc6998da-3076-4bec-9e90-1d83edd886cc")
-	)
-	(label "BMP_INT"
-		(at 146.05 40.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bddadc57-4393-4c2d-84d0-9bda5f1a001b")
 	)
 	(label "LSM6_INT1"
 		(at 146.05 43.18 0)
@@ -15973,16 +15933,6 @@
 		(pin "ADXL_INT2" input
 			(at 158.75 38.1 180)
 			(uuid "81ccd190-b55d-4476-9c0f-de09e585098f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "BMP_INT" input
-			(at 158.75 40.64 180)
-			(uuid "5b094e03-c5d0-4044-9241-d03a9a3d25c2")
 			(effects
 				(font
 					(size 1.27 1.27)
