@@ -5,6 +5,182 @@
 	(uuid "d6b39f40-8fe3-4075-bbb5-1eb78b85a5bd")
 	(paper "A4")
 	(lib_symbols
+		(symbol "2026-11-28_23-08-13:MMC5633NJL"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 10.668 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Value" "MMC5633NJL"
+				(at 0 8.128 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Footprint" "MMC5633NJL:WLP4_0P85X0P85_MEM-M"
+				(at 3.048 -15.494 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/495/MMC5633NJL_RevA_3-12-20.pdf"
+				(at 1.778 -18.542 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Description" "Magnetoresistive Sensor X, Y, Z Axis 4-WLP"
+				(at 2.54 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "MMC5633NJL"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "WLP4_0P85X0P85_MEM WLP4_0P85X0P85_MEM-M WLP4_0P85X0P85_MEM-L"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MMC5633NJL_0_1"
+				(pin input line
+					(at 15.24 -1.27 180)
+					(length 7.62)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 1.27 0)
+					(length 7.62)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 1.27 180)
+					(length 7.62)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "MMC5633NJL_1_1"
+				(rectangle
+					(start -7.62 6.35)
+					(end 7.62 -6.35)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type color)
+						(color 255 255 194 1)
+					)
+				)
+				(pin power_in line
+					(at -15.24 -1.27 0)
+					(length 7.62)
+					(name "VSA/GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "A4-Flight-Computer:ADXL375"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1512,6 +1688,16 @@
 		)
 		(uuid "816fff92-ddde-445d-ae19-64fcb6744411")
 	)
+	(text "I2C address: 0x30 = 00110000b"
+		(exclude_from_sim no)
+		(at 187.198 139.954 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "9c2b9cc7-40dc-4be5-9dbe-38d1382112e2")
+	)
 	(text "I2C address: 0x6A = 01101010b"
 		(exclude_from_sim no)
 		(at 132.334 95.25 0)
@@ -1595,10 +1781,22 @@
 		(uuid "96c6343e-00ba-4ca4-8094-07d63637a954")
 	)
 	(junction
+		(at 210.82 135.89)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a95f41cc-0b01-4d77-b000-02eae6261cd5")
+	)
+	(junction
 		(at 201.93 99.06)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ab083594-f7e9-44c2-be75-91007fa702ed")
+	)
+	(junction
+		(at 210.82 125.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aeb75bce-397f-4dad-90c3-15459fad1132")
 	)
 	(junction
 		(at 90.17 73.66)
@@ -1701,6 +1899,15 @@
 		(uuid "479576cd-1f22-438d-bf3b-2648069e872c")
 	)
 	(bus_entry
+		(at 152.4 127)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49b90407-df98-4f2a-858f-56c88817a86b")
+	)
+	(bus_entry
 		(at 152.4 99.06)
 		(size 2.54 2.54)
 		(stroke
@@ -1717,6 +1924,15 @@
 			(type default)
 		)
 		(uuid "67aee921-9326-42a2-8a2e-fe26a84498eb")
+	)
+	(bus_entry
+		(at 152.4 129.54)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76486c81-f4b6-47c5-9f15-eaa71d3769c7")
 	)
 	(bus_entry
 		(at 152.4 121.92)
@@ -1745,6 +1961,16 @@
 			(type default)
 		)
 		(uuid "0135154b-8a76-45e9-917b-48d40599b3ec")
+	)
+	(wire
+		(pts
+			(xy 205.74 125.73) (xy 210.82 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "023c40cc-88f7-477b-95e4-4b5bc459445b")
 	)
 	(wire
 		(pts
@@ -1858,6 +2084,16 @@
 	)
 	(wire
 		(pts
+			(xy 154.94 129.54) (xy 173.99 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "233e08ea-4dbf-42c4-bee3-be300673a41c")
+	)
+	(wire
+		(pts
 			(xy 113.03 96.52) (xy 113.03 95.25)
 		)
 		(stroke
@@ -1965,6 +2201,16 @@
 			(type default)
 		)
 		(uuid "426e2222-6a61-4db2-afba-0fbc8e24cf01")
+	)
+	(wire
+		(pts
+			(xy 210.82 134.62) (xy 210.82 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "457f9f92-b38f-4b3f-b349-5bd300915c06")
 	)
 	(wire
 		(pts
@@ -2088,6 +2334,16 @@
 	)
 	(wire
 		(pts
+			(xy 210.82 125.73) (xy 210.82 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70c53543-8e05-4037-8017-b7abec282d96")
+	)
+	(wire
+		(pts
 			(xy 99.06 78.74) (xy 95.25 78.74)
 		)
 		(stroke
@@ -2188,6 +2444,16 @@
 	)
 	(wire
 		(pts
+			(xy 210.82 124.46) (xy 210.82 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90e7709e-87ee-4036-9098-bcb09362e5ea")
+	)
+	(wire
+		(pts
 			(xy 91.44 127) (xy 88.9 127)
 		)
 		(stroke
@@ -2278,6 +2544,16 @@
 	)
 	(wire
 		(pts
+			(xy 210.82 135.89) (xy 210.82 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2151a0a-8b02-4df3-9eff-34c1d5abb2a8")
+	)
+	(wire
+		(pts
 			(xy 171.45 93.98) (xy 179.07 93.98)
 		)
 		(stroke
@@ -2295,6 +2571,16 @@
 			(type default)
 		)
 		(uuid "a55166b8-0ee0-4dc6-b33c-1bb14454a8d0")
+	)
+	(wire
+		(pts
+			(xy 154.94 132.08) (xy 173.99 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a74f30c3-6be1-4e98-ba2e-b4743bc4a030")
 	)
 	(wire
 		(pts
@@ -2336,6 +2622,16 @@
 		)
 		(uuid "b3c6ddb1-8a18-49d5-bef3-733f56b8d36e")
 	)
+	(wire
+		(pts
+			(xy 204.47 129.54) (xy 205.74 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bdd6c636-a987-4db2-8ccd-b96d41c1e381")
+	)
 	(bus
 		(pts
 			(xy 152.4 63.5) (xy 152.4 132.08)
@@ -2348,6 +2644,16 @@
 	)
 	(wire
 		(pts
+			(xy 205.74 132.08) (xy 205.74 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf985f36-e2cc-4f1d-9523-037d39279989")
+	)
+	(wire
+		(pts
 			(xy 95.25 96.52) (xy 90.17 96.52)
 		)
 		(stroke
@@ -2355,6 +2661,26 @@
 			(type default)
 		)
 		(uuid "c4be098a-db80-4b1c-a420-36ad55318af6")
+	)
+	(wire
+		(pts
+			(xy 204.47 132.08) (xy 205.74 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6de4c9d-b51e-4327-8618-84509a20b270")
+	)
+	(wire
+		(pts
+			(xy 205.74 129.54) (xy 205.74 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d60d9e26-0393-4eb7-8d53-60983dc902cd")
 	)
 	(wire
 		(pts
@@ -2488,6 +2814,16 @@
 	)
 	(wire
 		(pts
+			(xy 205.74 135.89) (xy 210.82 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f535fec4-5332-46ff-816b-7cdae8f36b1a")
+	)
+	(wire
+		(pts
 			(xy 199.39 101.6) (xy 201.93 101.6)
 		)
 		(stroke
@@ -2606,6 +2942,16 @@
 		)
 		(uuid "445d9e5f-b2af-4ad5-b160-117b70766d32")
 	)
+	(label "I2C.SDA"
+		(at 158.75 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5adf228d-140e-4d6b-8c48-299206c760b8")
+	)
 	(label "I2C{SCL,SDA}"
 		(at 152.4 48.26 270)
 		(effects
@@ -2635,6 +2981,16 @@
 			(justify left bottom)
 		)
 		(uuid "abae66f2-b63b-4506-a216-553d3eca8c93")
+	)
+	(label "I2C.SCL"
+		(at 158.75 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "af237f0a-644a-46e8-80db-1a670054f29d")
 	)
 	(label "I2C.SCL"
 		(at 140.97 81.28 0)
@@ -2856,6 +3212,95 @@
 			(project "A4-Flight-Computer"
 				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/a72c79ee-03c0-4ca3-9ea7-3588e992e58f"
 					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "2026-11-28_23-08-13:MMC5633NJL")
+		(at 189.23 130.81 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "17c7f72b-8efd-4cc7-8597-aebab1da1393")
+		(property "Reference" "U10"
+			(at 189.23 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Value" "MMC5633NJL"
+			(at 189.23 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Footprint" "MMC5633NJL:WLP4_0P85X0P85_MEM-M"
+			(at 186.182 146.304 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/495/MMC5633NJL_RevA_3-12-20.pdf"
+			(at 187.452 149.352 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Description" "Magnetoresistive Sensor X, Y, Z Axis 4-WLP"
+			(at 186.69 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "B1"
+			(uuid "81a4c7a9-2e76-4d7b-a741-ad1acf6dc124")
+		)
+		(pin "A2"
+			(uuid "00eeb5dd-6f8e-485f-ae0e-200b63b1ced9")
+		)
+		(pin "A1"
+			(uuid "98dbe3ea-c515-41d7-bd60-e539d851b844")
+		)
+		(pin "B2"
+			(uuid "bc304d58-f094-4586-9342-75a87e9dbcea")
+		)
+		(instances
+			(project "A4-Flight-Computer"
+				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/a72c79ee-03c0-4ca3-9ea7-3588e992e58f"
+					(reference "U10")
 					(unit 1)
 				)
 			)
@@ -3786,6 +4231,84 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 210.82 137.16 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6ce6fabf-b539-4a9a-8839-d83d0144deb2")
+		(property "Reference" "#PWR061"
+			(at 210.82 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 210.82 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 210.82 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9e493ae8-ea78-4f88-a4e1-a4628bb34fb2")
+		)
+		(instances
+			(project "A4-Flight-Computer"
+				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/a72c79ee-03c0-4ca3-9ea7-3588e992e58f"
+					(reference "#PWR061")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 223.52 104.14 0)
 		(unit 1)
 		(body_style 1)
@@ -4184,6 +4707,88 @@
 	)
 	(symbol
 		(lib_id "Device:C")
+		(at 210.82 130.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a43bbac6-1858-47ab-a663-45f8fbb909da")
+		(property "Reference" "C33"
+			(at 214.63 129.5399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2 uF"
+			(at 214.63 132.0799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 211.7852 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 210.82 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "15a86e35-dbc3-4d94-83cf-57730947ec7d")
+		)
+		(pin "1"
+			(uuid "5baf161a-9ea3-4385-8d0f-7141e1df85f4")
+		)
+		(instances
+			(project "A4-Flight-Computer"
+				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/a72c79ee-03c0-4ca3-9ea7-3588e992e58f"
+					(reference "C33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
 		(at 82.55 67.31 0)
 		(mirror y)
 		(unit 1)
@@ -4259,6 +4864,84 @@
 			(project "A4-Flight-Computer"
 				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/a72c79ee-03c0-4ca3-9ea7-3588e992e58f"
 					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 210.82 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bfb3d469-63ff-4a8a-a8f0-275ffc8d3f7e")
+		(property "Reference" "#PWR060"
+			(at 210.82 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 210.82 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 210.82 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "acf02fb7-6055-4c7f-bfd9-bf655e04ff74")
+		)
+		(instances
+			(project "A4-Flight-Computer"
+				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/a72c79ee-03c0-4ca3-9ea7-3588e992e58f"
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -4380,7 +5063,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
+		(property "Footprint" "A4-Flight-Computer:LSM6DSOTR_LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 110.744 107.95 0)
 			(hide yes)
 			(show_name no)

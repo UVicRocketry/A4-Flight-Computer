@@ -150,7 +150,7 @@
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.25,
+        "min_hole_clearance": 0.2,
         "min_hole_to_hole": 0.25,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
@@ -845,7 +845,7 @@
         "uuid": "77c41fe8-4bdd-430f-8bd0-4eb0993317e3"
       }
     ],
-    "used_designators": "BZ1-2,#FLG1-2,R1-4,R6-16,R20-21,J1-6,J8,#PWR1-36,#PWR49-59,D1-9,U1-11,C1-25,C31-32,VR1,Q1-2,SW2,LS1-2",
+    "used_designators": "BZ1-2,#FLG1-2,R1-4,R6-16,R20-21,J1-6,J8,#PWR1-36,#PWR49-61,D1-9,U1-11,C1-25,C31-33,VR1,Q1-2,SW2,LS1-2",
     "variants": []
   },
   "sheets": [
