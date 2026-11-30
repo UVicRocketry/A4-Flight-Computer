@@ -2892,7 +2892,7 @@
 		)
 		(uuid "fd2903e5-73eb-4e3d-a513-42f5a8444009")
 	)
-	(label "I2C.SCL"
+	(label "SCL"
 		(at 163.83 101.6 0)
 		(effects
 			(font
@@ -2902,8 +2902,8 @@
 		)
 		(uuid "1f78fdeb-8dab-4f33-acdf-757f32895a8b")
 	)
-	(label "I2C.SCL"
-		(at 176.53 60.96 0)
+	(label "SCL"
+		(at 176.53 60.96 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2912,7 +2912,7 @@
 		)
 		(uuid "217d730c-765e-48f7-97d2-303bc16e071d")
 	)
-	(label "I2C.SDA"
+	(label "SDA"
 		(at 135.89 119.38 0)
 		(effects
 			(font
@@ -2922,8 +2922,8 @@
 		)
 		(uuid "21fbeb73-3428-4473-809a-f26966361d40")
 	)
-	(label "I2C.SDA"
-		(at 166.37 60.96 0)
+	(label "SDA"
+		(at 166.37 60.96 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2932,7 +2932,7 @@
 		)
 		(uuid "30dac89d-f632-4119-8d1a-24f806e50be4")
 	)
-	(label "I2C.SDA"
+	(label "SDA"
 		(at 163.83 99.06 0)
 		(effects
 			(font
@@ -2942,7 +2942,7 @@
 		)
 		(uuid "445d9e5f-b2af-4ad5-b160-117b70766d32")
 	)
-	(label "I2C.SDA"
+	(label "SDA"
 		(at 158.75 129.54 0)
 		(effects
 			(font
@@ -2952,7 +2952,7 @@
 		)
 		(uuid "5adf228d-140e-4d6b-8c48-299206c760b8")
 	)
-	(label "I2C{SCL,SDA}"
+	(label "{I2C}"
 		(at 152.4 48.26 270)
 		(effects
 			(font
@@ -2962,7 +2962,7 @@
 		)
 		(uuid "7c035eb1-9588-4cc0-8d65-3bf8ebbbf9cd")
 	)
-	(label "I2C.SDA"
+	(label "SDA"
 		(at 140.97 83.82 0)
 		(effects
 			(font
@@ -2972,7 +2972,7 @@
 		)
 		(uuid "a4d9b544-b40d-491c-8ada-576ee42567e6")
 	)
-	(label "I2C.SCL"
+	(label "SCL"
 		(at 135.89 124.46 0)
 		(effects
 			(font
@@ -2982,7 +2982,7 @@
 		)
 		(uuid "abae66f2-b63b-4506-a216-553d3eca8c93")
 	)
-	(label "I2C.SCL"
+	(label "SCL"
 		(at 158.75 132.08 0)
 		(effects
 			(font
@@ -2992,7 +2992,7 @@
 		)
 		(uuid "af237f0a-644a-46e8-80db-1a670054f29d")
 	)
-	(label "I2C.SCL"
+	(label "SCL"
 		(at 140.97 81.28 0)
 		(effects
 			(font
@@ -3046,7 +3046,7 @@
 		)
 		(uuid "a82b02dd-4125-4436-aa6a-0c14be4c9589")
 	)
-	(hierarchical_label "I2C{SCL,SDA}"
+	(hierarchical_label "{I2C}"
 		(shape input)
 		(at 152.4 38.1 90)
 		(effects
