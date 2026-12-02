@@ -77,7 +77,7 @@
 									<listOptionValue builtIn="false" value="../App/Interrupts"/>
 									<listOptionValue builtIn="false" value="../App/Inc"/>
 									<listOptionValue builtIn="false" value="../App/Services"/>
-									<listOptionValue builtIn="false" value="../App/Tasks"/>
+									<listOptionValue builtIn="false" value="../App/Threads"/>
 									<listOptionValue builtIn="false" value="../Drivers/BSP/A4FlightComputer"/>
 									<listOptionValue builtIn="false" value="../FileX/App"/>
 									<listOptionValue builtIn="false" value="../FileX/Target"/>

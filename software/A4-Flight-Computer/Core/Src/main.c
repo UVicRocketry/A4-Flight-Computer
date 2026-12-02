@@ -399,8 +399,8 @@ static void MX_SDMMC1_SD_Init(void)
   hsd1.Init.ClockPowerSave = SDMMC_CLOCK_POWER_SAVE_ENABLE;
   hsd1.Init.BusWide = SDMMC_BUS_WIDE_4B;
   hsd1.Init.HardwareFlowControl = SDMMC_HARDWARE_FLOW_CONTROL_DISABLE;
-  hsd1.Init.ClockDiv = 0;
-  hsd1.Init.TranceiverPresent = SDMMC_TRANSCEIVER_PRESENT;
+  hsd1.Init.ClockDiv = 5; /* Limit the SD clock to 24 MHz from the 240 MHz PLL1Q. */
+  hsd1.Init.TranceiverPresent = SDMMC_TRANSCEIVER_NOT_PRESENT;
 
   // avoid CubeMX-generated code.
   return; // don't actually initialize the SD card here, as it will be initialized later in the SD card task.

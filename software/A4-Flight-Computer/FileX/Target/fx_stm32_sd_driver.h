@@ -192,6 +192,9 @@ VOID fx_stm32_sd_driver(FX_MEDIA *media_ptr);
 /* Private defines -----------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 
+#undef FX_STM32_SD_INIT
+#define FX_STM32_SD_INIT 1
+
 /* USER CODE END PD */
 
 /* USER CODE BEGIN 1 */

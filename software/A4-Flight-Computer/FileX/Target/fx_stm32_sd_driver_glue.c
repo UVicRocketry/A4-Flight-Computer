@@ -21,6 +21,28 @@ extern void MX_SDMMC1_SD_Init(void);
 
 /* USER CODE BEGIN  0 */
 
+static INT sd_init_status = 1;
+
+/* FileX calls this symbol; main.c's similarly named initializer is file-local. */
+void MX_SDMMC1_SD_Init(void)
+{
+  if (HAL_SD_Init(&hsd1) == HAL_OK)
+  {
+    HAL_NVIC_SetPriority(SDMMC1_IRQn, 5U, 0U);
+    HAL_NVIC_EnableIRQ(SDMMC1_IRQn);
+    sd_init_status = 0;
+  }
+  else
+  {
+    sd_init_status = 1;
+  }
+}
+
+void SDMMC1_IRQHandler(void)
+{
+  HAL_SD_IRQHandler(&hsd1);
+}
+
 /* USER CODE END  0 */
 
 /**
@@ -41,6 +63,7 @@ INT fx_stm32_sd_init(UINT instance)
 #endif
 
   /* USER CODE BEGIN POST_FX_SD_INIT */
+  ret = sd_init_status;
 
   /* USER CODE END POST_FX_SD_INIT */
 
@@ -68,6 +91,7 @@ INT fx_stm32_sd_deinit(UINT instance)
 #endif
 
   /* USER CODE BEGIN POST_FX_SD_DEINIT */
+  HAL_NVIC_DisableIRQ(SDMMC1_IRQn);
 
   /* USER CODE END POST_FX_SD_DEINIT */
 

@@ -1,11 +1,10 @@
 /**
- * @file buzzer_task.c
- * @brief Buzzer task implementation.
- * @details This file contains the implementation of the buzzer task.
+ * @file buzzer_thread.c
+ * @brief Buzzer thread implementation.
+ * @details This file contains the implementation of the buzzer thread.
  */
 
-#include "buzzer_task.h"
-#include "app_freertos.h"
+#include "buzzer_thread.h"
 #include "vehicle_state.h"
 #include "a4_flightcomputer_bsp.h"
 
@@ -28,26 +27,26 @@ static void PlayMML(const char *mml);
 
 // Startup tune defined as a MML (Music Macro Language) string.
 char startup_mml[] = "t200o5 l4e  aa>c+c+  <a2ee  e.l8ebag+f+  e2.l4e  aa>c+c+  <a2ea  g+f+8g+8ad+  e2.r"; // Samsung washer
-//char startup_mml[] = "t120o6 e-8^e-24<e-24^e-24>b-4a-4^a-12e-12^e-12 <b-2"; // Windows XP start
-//char startup_mml[] = "t104o5  l16def+4a4f+8ef+e  d2&d8f+4a8  b2>d8c+4<a8  f+4.l16gf+e4.de  f+4a4f+e8.d8.e  d2&d8f+4a8  b2a4f+4  f+2e2  ded1"; // C.H.
-//char startup_mml[] = "t160v120a8a8ab+b2>c2d2<a1.ra8a8ab+l2b>ef+a1.r4l8<eeaaa4b2>c4ccl2d<a1.>bgf+l4f+gg2e1.r<a8a8ab+b2>e2f+2d1.r<a8a8ab+l2b>ef+a1.<bl1g&g4b8>c8d<a>ec<b2gf+4g4g&g2."; // RoR
-//  Smash mouth
-//char startup_mml[] = "t120v120l8o4g4>d<bb4agg>c4<bbaagrg>d<bbaagge&e2rggg>d<bbaagg>cc<bbaagg>d4<bba4gga4e4.rgg.d16ggg16g16g16g16ggg.g16gg16g16gg16g16g16g16gb16g.b16b16>dc<b16a16aaa.g16bggd16d16gge16d.b16>d<b16>e<b16>d<b16>e<b16>dc<baag16ag4&g16d16g16g16gg16g16gg4rr16d16b16g16gg16g16ee4r4bg4g16e16gg4g16e16gg4g4b4.bg4g16e16gg4g16e16gg4g4b4.b4>d4c<baag2ggagba4.ag4a4be2";
-//  He's a pirate
-//char startup_mml[] = "t200o5 l8d4dd4d d4dddd d4dd4d d4dddd d4dd4d d4dd<a^>c d4d4de f4f4fg e4e4dc cd4r<a>c d4d4de f4f4fg e4e4dc d4.rac d4d4df g4g4ga b-4b-4ag ad4rde f4f4g4 ad4rdf e4e4ad e4.rrr";
+// char startup_mml[] = "t120o6 e-8^e-24<e-24^e-24>b-4a-4^a-12e-12^e-12 <b-2"; // Windows XP start
+// char startup_mml[] = "t104o5  l16def+4a4f+8ef+e  d2&d8f+4a8  b2>d8c+4<a8  f+4.l16gf+e4.de  f+4a4f+e8.d8.e  d2&d8f+4a8  b2a4f+4  f+2e2  ded1"; // C.H.
+// char startup_mml[] = "t160v120a8a8ab+b2>c2d2<a1.ra8a8ab+l2b>ef+a1.r4l8<eeaaa4b2>c4ccl2d<a1.>bgf+l4f+gg2e1.r<a8a8ab+b2>e2f+2d1.r<a8a8ab+l2b>ef+a1.<bl1g&g4b8>c8d<a>ec<b2gf+4g4g&g2."; // RoR
+//   Smash mouth
+// char startup_mml[] = "t120v120l8o4g4>d<bb4agg>c4<bbaagrg>d<bbaagge&e2rggg>d<bbaagg>cc<bbaagg>d4<bba4gga4e4.rgg.d16ggg16g16g16g16ggg.g16gg16g16gg16g16g16g16gb16g.b16b16>dc<b16a16aaa.g16bggd16d16gge16d.b16>d<b16>e<b16>d<b16>e<b16>dc<baag16ag4&g16d16g16g16gg16g16gg4rr16d16b16g16gg16g16ee4r4bg4g16e16gg4g16e16gg4g4b4.bg4g16e16gg4g16e16gg4g4b4.b4>d4c<baag2ggagba4.ag4a4be2";
+//   He's a pirate
+// char startup_mml[] = "t200o5 l8d4dd4d d4dddd d4dd4d d4dddd d4dd4d d4dd<a^>c d4d4de f4f4fg e4e4dc cd4r<a>c d4d4de f4f4fg e4e4dc d4.rac d4d4df g4g4ga b-4b-4ag ad4rde f4f4g4 ad4rdf e4e4ad e4.rrr";
 
 char success_mml[] = "t180o6 f+16a+4";
 
 /**
- * @brief Function implementing the buzzerTask thread.
+ * @brief Buzzer thread entry point.
  * @param argument: Not used
  * @retval None
  */
-void StartBuzzerTask(void *argument)
+void buzzer_thread_entry(ULONG thread_input)
 {
   vehicle_state_t vehicle_state;
   bool voltage_played = false;
-  TickType_t next_status_time;
+  ULONG next_status_time;
 
   // set a fake psu state for testing
   psu_state_t test_psu_state = {
@@ -63,24 +62,24 @@ void StartBuzzerTask(void *argument)
 
   BSP_LED_2_ON();
 
-  osDelay(STARTUP_PAUSE_MS);
+  tx_thread_sleep(STARTUP_PAUSE_MS);
 
   // play the startup tune here
 
   PlayMML(startup_mml);
 
-  osDelay(STATUS_PERIOD_MS);
+  tx_thread_sleep(STATUS_PERIOD_MS);
   PlayMML(success_mml);
 
-  osDelay(STATUS_PERIOD_MS);
+  tx_thread_sleep(STATUS_PERIOD_MS);
 
-  next_status_time = osKernelGetTickCount() + STATUS_PERIOD_MS;
+  next_status_time = tx_time_get() + STATUS_PERIOD_MS;
 
   for (;;)
   {
     if (!VehicleState_GetCurrentState(&vehicle_state))
     {
-      osDelay(50U);
+      tx_thread_sleep(50U);
       continue;
     }
 
@@ -88,17 +87,17 @@ void StartBuzzerTask(void *argument)
     {
       // play voltage morse code here
       PlayBatteryVoltage(vehicle_state.psu_state.v_bat_mV);
-      next_status_time = osKernelGetTickCount() + STATUS_PERIOD_MS;
+      next_status_time = tx_time_get() + STATUS_PERIOD_MS;
       voltage_played = true;
     }
 
-    if (osKernelGetTickCount() >= next_status_time)
+    if (tx_time_get() >= next_status_time)
     {
       // play status code here if the current flight state is one that should have the buzzer on.
       BSP_Buzzer_Start(BUZZER_FREQUENCY_HZ);
-      osDelay(100U);
+      tx_thread_sleep(100U);
       BSP_Buzzer_Stop();
-      osDelay(100U);
+      tx_thread_sleep(100U);
 
       // play a lower tone here if there is a self-test error. The number of tones should be equal to the number of self-test errors.
       if (vehicle_state.self_test_error_bits != SELF_TEST_ERROR_NONE)
@@ -108,9 +107,9 @@ void StartBuzzerTask(void *argument)
           if (vehicle_state.self_test_error_bits & (1 << i))
           {
             BSP_Buzzer_Start(BUZZER_FREQUENCY_HZ / 4);
-            osDelay(200U);
+            tx_thread_sleep(200U);
             BSP_Buzzer_Stop();
-            osDelay(100U);
+            tx_thread_sleep(100U);
           }
         }
       }
@@ -118,10 +117,10 @@ void StartBuzzerTask(void *argument)
       BSP_LED_1_TOGGLE();
       BSP_LED_2_TOGGLE();
 
-      next_status_time = osKernelGetTickCount() + STATUS_PERIOD_MS;
+      next_status_time = tx_time_get() + STATUS_PERIOD_MS;
     }
 
-    osDelay(50U);
+    tx_thread_sleep(50U);
   }
 }
 
@@ -129,9 +128,9 @@ static void PlayMorseSymbol(char symbol)
 {
   uint16_t duration = (symbol == '.') ? MORSE_UNIT_MS : (3 * MORSE_UNIT_MS);
   BSP_Buzzer_Start(BUZZER_FREQUENCY_HZ);
-  osDelay(duration);
+  tx_thread_sleep(duration);
   BSP_Buzzer_Stop();
-  osDelay(MORSE_UNIT_MS); // inter-symbol gap
+  tx_thread_sleep(MORSE_UNIT_MS); // inter-symbol gap
 }
 
 static void PlayMorseCode(const char *code)
@@ -144,7 +143,7 @@ static void PlayMorseCode(const char *code)
     }
     code++;
   }
-  osDelay(2U * MORSE_UNIT_MS); // inter-character gap
+  tx_thread_sleep(2U * MORSE_UNIT_MS); // inter-character gap
 }
 
 static void PlayBatteryVoltage(uint16_t voltage_mV)
@@ -313,7 +312,7 @@ static void PlayMML(const char *mml)
       }
 
       BSP_Buzzer_Stop();
-      osDelay(note_duration_ms);
+      tx_thread_sleep(note_duration_ms);
 
       legato = false; // reset legato flag after each note or pause
       break;
@@ -441,12 +440,12 @@ static void PlayMML(const char *mml)
       if (!legato)
       {
         BSP_Buzzer_Stop();
-        osDelay(25U); // short gap between notes
+        tx_thread_sleep(25U); // short gap between notes
       }
 
       BSP_Buzzer_Start(note_frequency_hz);
 
-      osDelay(note_duration_ms - (legato ? 0 : 25U)); // subtract the gap time from the note duration
+      tx_thread_sleep(note_duration_ms - (legato ? 0 : 25U)); // subtract the gap time from the note duration
 
       legato = false; // reset legato flag after each note or pause
       break;
