@@ -7,168 +7,236 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include "storage_thread.h"
 #include "vehicle_state.h"
 #include "app_filex.h"
 
-/* Buffer for FileX FX_MEDIA sector cache. */
-ALIGN_32BYTES(uint32_t fx_sd_media_memory[FX_STM32_SD_DEFAULT_SECTOR_SIZE / sizeof(uint32_t)]);
-/* Define FileX global data structures.  */
-FX_MEDIA sdio_disk;
+static const ULONG STORAGE_RETRY_DELAY_TICKS = 1000U;
+static const ULONG STORAGE_LOOP_DELAY_TICKS = 100U;
 
-FX_FILE fx_file; /* FileX file control block.  */
-
-static void storage_mark_media_error(bool *media_open, bool *media_abort_pending, bool *sd_reinitialize)
+typedef struct
 {
-  VehicleState_SetSelfTestBit(SELF_TEST_ERROR_SD_CARD);
-  *media_open = false;
-  *media_abort_pending = true;
-  *sd_reinitialize = true;
-}
+  bool media_open;
+  bool media_abort_pending;
+  bool sd_reinitialize;
+  bool sd_rx_semaphore_created;
+  bool sd_tx_semaphore_created;
+} StorageState;
+
+/* Buffer for the FileX media sector cache. */
+ALIGN_32BYTES(uint32_t fx_sd_media_memory[FX_STM32_SD_DEFAULT_SECTOR_SIZE / sizeof(uint32_t)]);
+
+FX_MEDIA sdio_disk;
+FX_FILE fx_file;
+
+static void storage_wait_before_retry(void);
+static void storage_mark_media_error(StorageState *state);
+static uint32_t storage_abort_media_if_pending(StorageState *state);
+static uint32_t storage_reinitialize_sd(StorageState *state);
+static uint32_t storage_open_media(StorageState *state);
+static uint32_t storage_prepare_media(StorageState *state);
+static uint32_t try_file_overwrite(StorageState *state, const char *filename, const char *data, size_t data_length);
 
 /**
  * @brief Storage thread entry point.
- * @param argument: Not used
+ * @param thread_input Unused.
  * @retval None
  */
 void storage_thread_entry(ULONG thread_input)
 {
-  UINT sd_status = FX_SUCCESS;
-  bool media_open = false;
-  bool media_abort_pending = false;
-  bool sd_reinitialize = false;
-  bool sd_rx_semaphore_created = false;
-  bool sd_tx_semaphore_created = false;
+  StorageState state = {0};
 
   for (;;)
   {
-    if (media_abort_pending)
+    if (storage_prepare_media(&state) != 0)
     {
-      sd_status = fx_media_abort(&sdio_disk);
-      if ((sd_status != FX_SUCCESS) && (sd_status != FX_MEDIA_NOT_OPEN))
-      {
-        VehicleState_SetSelfTestBit(SELF_TEST_ERROR_SD_CARD);
-        tx_thread_sleep(1000U);
-        continue;
-      }
-      media_abort_pending = false;
+      continue;
     }
 
-    if (!media_open)
-    {
-      if (sd_reinitialize)
-      {
-        HAL_NVIC_DisableIRQ(SDMMC1_IRQn);
-        HAL_NVIC_ClearPendingIRQ(SDMMC1_IRQn);
+    // storage write operation
+    // Should monitor a queue for data to write,
+    // buffer it into appropriate chunk sizes for efficient writing,
+    // then write to files on the SD card.
 
-        if (fx_stm32_sd_deinit(FX_STM32_SD_INSTANCE) != 0)
-        {
-          VehicleState_SetSelfTestBit(SELF_TEST_ERROR_SD_CARD);
-          tx_thread_sleep(1000U);
-          continue;
-        }
-
-        if (sd_rx_semaphore_created)
-        {
-          if (tx_semaphore_delete(&sd_rx_semaphore) != TX_SUCCESS)
-          {
-            VehicleState_SetSelfTestBit(SELF_TEST_ERROR_SD_CARD);
-            tx_thread_sleep(1000U);
-            continue;
-          }
-          sd_rx_semaphore_created = false;
-        }
-
-        if (sd_tx_semaphore_created)
-        {
-          if (tx_semaphore_delete(&sd_tx_semaphore) != TX_SUCCESS)
-          {
-            VehicleState_SetSelfTestBit(SELF_TEST_ERROR_SD_CARD);
-            tx_thread_sleep(1000U);
-            continue;
-          }
-          sd_tx_semaphore_created = false;
-        }
-
-        if (fx_stm32_sd_init(FX_STM32_SD_INSTANCE) != 0)
-        {
-          VehicleState_SetSelfTestBit(SELF_TEST_ERROR_SD_CARD);
-          tx_thread_sleep(1000U);
-          continue;
-        }
-      }
-
-      /* Open the SD disk driver */
-      sd_status = fx_media_open(&sdio_disk, FX_SD_VOLUME_NAME, fx_stm32_sd_driver, (VOID *)FX_NULL, (VOID *)fx_sd_media_memory, sizeof(fx_sd_media_memory));
-
-      /* Check the media open sd_status */
-      if (sd_status != FX_SUCCESS)
-      {
-        VehicleState_SetSelfTestBit(SELF_TEST_ERROR_SD_CARD);
-        sd_reinitialize = true;
-        tx_thread_sleep(1000U); // wait 1 second before trying again
-        continue;               // try again in the next loop iteration
-      }
-      VehicleState_ClearSelfTestBit(SELF_TEST_ERROR_SD_CARD);
-      media_open = true;
-      sd_reinitialize = false;
-      sd_rx_semaphore_created = true;
-      sd_tx_semaphore_created = true;
-    }
-
-    // Media is open, here's where the actual storage task loop should go. Should only break if there is a problem with the SD card (i.e. removed).
-
-    // try and write the current tick to a file on the SD card, to test if it is still working.
-    // if it fails, set the SD card error flag in the vehicle state
-    sd_status = fx_file_open(&sdio_disk, &fx_file, "test.txt", FX_OPEN_FOR_WRITE);
-    // if file does not exist, create it
-    if (sd_status == FX_NOT_FOUND)
-    {
-      sd_status = fx_file_create(&sdio_disk, "test.txt");
-      if (sd_status != FX_SUCCESS)
-      {
-        storage_mark_media_error(&media_open, &media_abort_pending, &sd_reinitialize);
-        continue; // try again in the next loop iteration
-      }
-      sd_status = fx_file_open(&sdio_disk, &fx_file, "test.txt", FX_OPEN_FOR_WRITE);
-    }
-    else if (sd_status != FX_SUCCESS)
-    {
-      storage_mark_media_error(&media_open, &media_abort_pending, &sd_reinitialize);
-      continue; // try again in the next loop iteration
-    }
-
-    sd_status = fx_file_seek(&fx_file, 0);
-    if (sd_status != FX_SUCCESS)
-    {
-      storage_mark_media_error(&media_open, &media_abort_pending, &sd_reinitialize);
-      continue; // try again in the next loop iteration
-    }
-
+    // For now, write the current tick count to "test.txt" every loop.
     char buffer[32];
-    ULONG uwTick = tx_time_get(); // get the current tick count
-    snprintf(buffer, sizeof(buffer), "Tick: %lu", (unsigned long)uwTick);
-    sd_status = fx_file_write(&fx_file, buffer, strlen(buffer));
-    if (sd_status != FX_SUCCESS)
+    ULONG current_tick = tx_time_get();
+    snprintf(buffer, sizeof(buffer), "Tick: %lu", (unsigned long)current_tick);
+    if (try_file_overwrite(&state, "test.txt", buffer, strlen(buffer)) != 0)
     {
-      storage_mark_media_error(&media_open, &media_abort_pending, &sd_reinitialize);
-      continue; // try again in the next loop iteration
+      continue;
     }
 
-    sd_status = fx_file_close(&fx_file);
-    if (sd_status != FX_SUCCESS)
-    {
-      storage_mark_media_error(&media_open, &media_abort_pending, &sd_reinitialize);
-      continue; // try again in the next loop iteration
-    }
-
-    sd_status = fx_media_flush(&sdio_disk);
-    if (sd_status != FX_SUCCESS)
-    {
-      storage_mark_media_error(&media_open, &media_abort_pending, &sd_reinitialize);
-      continue; // try again in the next loop iteration
-    }
-
-    tx_thread_sleep(100U);
+    tx_thread_sleep(STORAGE_LOOP_DELAY_TICKS);
   }
+}
+
+static void storage_wait_before_retry(void)
+{
+  VehicleState_SetSelfTestBit(SELF_TEST_ERROR_SD_CARD);
+  tx_thread_sleep(STORAGE_RETRY_DELAY_TICKS);
+}
+
+static void storage_mark_media_error(StorageState *state)
+{
+  VehicleState_SetSelfTestBit(SELF_TEST_ERROR_SD_CARD);
+  state->media_open = false;
+  state->media_abort_pending = true;
+  state->sd_reinitialize = true;
+}
+
+static uint32_t storage_abort_media_if_pending(StorageState *state)
+{
+  UINT sd_status;
+
+  if (!state->media_abort_pending)
+  {
+    return 0;
+  }
+
+  sd_status = fx_media_abort(&sdio_disk);
+  if ((sd_status != FX_SUCCESS) && (sd_status != FX_MEDIA_NOT_OPEN))
+  {
+    storage_wait_before_retry();
+    return 1;
+  }
+
+  state->media_abort_pending = false;
+  return 0;
+}
+
+static uint32_t storage_reinitialize_sd(StorageState *state)
+{
+  HAL_NVIC_DisableIRQ(SDMMC1_IRQn);
+  HAL_NVIC_ClearPendingIRQ(SDMMC1_IRQn);
+
+  if (fx_stm32_sd_deinit(FX_STM32_SD_INSTANCE) != 0)
+  {
+    storage_wait_before_retry();
+    return 1;
+  }
+
+  if (state->sd_rx_semaphore_created)
+  {
+    if (tx_semaphore_delete(&sd_rx_semaphore) != TX_SUCCESS)
+    {
+      storage_wait_before_retry();
+      return 1;
+    }
+    state->sd_rx_semaphore_created = false;
+  }
+
+  if (state->sd_tx_semaphore_created)
+  {
+    if (tx_semaphore_delete(&sd_tx_semaphore) != TX_SUCCESS)
+    {
+      storage_wait_before_retry();
+      return 1;
+    }
+    state->sd_tx_semaphore_created = false;
+  }
+
+  if (fx_stm32_sd_init(FX_STM32_SD_INSTANCE) != 0)
+  {
+    storage_wait_before_retry();
+    return 1;
+  }
+
+  return 0;
+}
+
+static uint32_t storage_open_media(StorageState *state)
+{
+  UINT sd_status = fx_media_open(
+      &sdio_disk,
+      FX_SD_VOLUME_NAME,
+      fx_stm32_sd_driver,
+      (VOID *)FX_NULL,
+      (VOID *)fx_sd_media_memory,
+      sizeof(fx_sd_media_memory));
+  if (sd_status != FX_SUCCESS)
+  {
+    state->sd_reinitialize = true;
+    storage_wait_before_retry();
+    return 1;
+  }
+
+  VehicleState_ClearSelfTestBit(SELF_TEST_ERROR_SD_CARD);
+  state->media_open = true;
+  state->sd_reinitialize = false;
+  state->sd_rx_semaphore_created = true;
+  state->sd_tx_semaphore_created = true;
+  return 0;
+}
+
+static uint32_t storage_prepare_media(StorageState *state)
+{
+  if (!storage_abort_media_if_pending(state))
+  {
+    return 1;
+  }
+
+  if (state->media_open)
+  {
+    return 0;
+  }
+
+  if (state->sd_reinitialize && !storage_reinitialize_sd(state))
+  {
+    return 1;
+  }
+
+  return storage_open_media(state);
+}
+
+static uint32_t try_file_overwrite(StorageState *state, const char *filename, const char *data, size_t data_length)
+{
+  UINT sd_status = fx_file_open(&sdio_disk, &fx_file, filename, FX_OPEN_FOR_WRITE);
+  if (sd_status == FX_NOT_FOUND)
+  {
+    sd_status = fx_file_create(&sdio_disk, filename);
+    if (sd_status != FX_SUCCESS)
+    {
+      storage_mark_media_error(state);
+      return 1;
+    }
+
+    sd_status = fx_file_open(&sdio_disk, &fx_file, filename, FX_OPEN_FOR_WRITE);
+  }
+  else if (sd_status != FX_SUCCESS)
+  {
+    storage_mark_media_error(state);
+    return 1;
+  }
+
+  sd_status = fx_file_seek(&fx_file, 0);
+  if (sd_status != FX_SUCCESS)
+  {
+    storage_mark_media_error(state);
+    return 1;
+  }
+  
+  sd_status = fx_file_write(&fx_file, data, data_length);
+  if (sd_status != FX_SUCCESS)
+  {
+    storage_mark_media_error(state);
+    return 1;
+  }
+
+  sd_status = fx_file_close(&fx_file);
+  if (sd_status != FX_SUCCESS)
+  {
+    storage_mark_media_error(state);
+    return 1;
+  }
+
+  sd_status = fx_media_flush(&sdio_disk);
+  if (sd_status != FX_SUCCESS)
+  {
+    storage_mark_media_error(state);
+    return 1;
+  }
+
+  return 0;
 }
