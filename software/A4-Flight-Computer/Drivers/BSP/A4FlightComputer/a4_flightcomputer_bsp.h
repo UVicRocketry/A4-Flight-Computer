@@ -1,14 +1,15 @@
 /**
  * @file a4_flightcomputer_bsp.h
  * @brief A4 Flight Computer Board Support Package header.
- * @details This file contains the interface declarations for the A4 Flight Computer Board Support Package.
+ * @details This file contains the interface declarations for the A4 Flight
+ * Computer Board Support Package.
  */
 
 #ifndef A4_FLIGHTCOMPUTER_BSP_H
 #define A4_FLIGHTCOMPUTER_BSP_H
 
-#include <stdint.h>
 #include <stdbool.h>
+#include <stdint.h>
 
 /* --- Buzzer --- */
 void BSP_Buzzer_On();
@@ -29,5 +30,10 @@ void BSP_LED_2_ON();
 void BSP_LED_2_OFF();
 /** @brief Toggles LED_2 (green) */
 void BSP_LED_2_TOGGLE();
+
+/* --- Sync Timer and Output --- */
+void BSP_Sync_EnableOutput(void);
+void BSP_Sync_DisableOutput(void);
+void BSP_Sync_SetTimerPeriod(uint16_t period, uint16_t pwm_compare);
 
 #endif /* A4_FLIGHTCOMPUTER_BSP_H */
