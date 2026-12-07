@@ -17,15 +17,17 @@ void BSP_Buzzer_Stop(void);
 void BSP_Buzzer_Off(void);
 
 /* --- LED --- */
+/** @brief Turns LED_1 (red) on */
 void BSP_LED_1_ON();
+/** @brief Turns LED_1 (red) off */
 void BSP_LED_1_OFF();
+/** @brief Toggles LED_1 (red) */
 void BSP_LED_1_TOGGLE();
+/** @brief Turns LED_2 (green) on */
 void BSP_LED_2_ON();
+/** @brief Turns LED_2 (green) off */
 void BSP_LED_2_OFF();
+/** @brief Toggles LED_2 (green) */
 void BSP_LED_2_TOGGLE();
-
-/* --- SD Card --- */
-uint32_t BSP_SD_Init(void);
-bool BSP_SD_Ready(void);
 
 #endif /* A4_FLIGHTCOMPUTER_BSP_H */
