@@ -20,20 +20,22 @@ typedef struct
     uint16_t v_bat_mV;
 } psu_state_t;
 
-#define SELF_TEST_ERROR_NONE 0b00000000
-#define SELF_TEST_ERROR_SD_CARD 0b00000001         // SD card test failed (unable to read/write to SD card or card not present)
-#define SELF_TEST_ERROR_CAN_BUS 0b00000010         // CAN bus test failed (no ACKs received to test messages, or failed to send test messages)
-#define SELF_TEST_ERROR_BREAKAWAY 0b00000100       // no continuity on breakaway sense connector
-#define SELF_TEST_ERROR_ONBOARD_SENSORS 0b00001000 // One or more on-board sensors test failed (unable to read from sensor, or sensor reading out of range)
-#define SELF_TEST_ERROR_PSU 0b00010000             // no status message received from PSU module
-#define SELF_TEST_ERROR_BATTERY 0b00100000         // battery voltage out of range (too low or too high)
-#define SELF_TEST_ERROR_TELEMETRY 0b01000000       // no status messagee received from telemetry module
-#define SELF_TEST_ERROR_OTHER 0b10000000           // other self-test error (not specified)
+#define SELF_TEST_ERROR_NONE 0
+#define SELF_TEST_ERROR_SD_CARD 1 << 0         // SD card test failed (unable to read/write to SD card or card not present)
+#define SELF_TEST_ERROR_CAN_BUS 1 << 1         // CAN bus test failed (no ACKs received to test messages, or failed to send test messages)
+#define SELF_TEST_ERROR_BREAKAWAY 1 << 2       // no continuity on breakaway sense connector
+#define SELF_TEST_ERROR_ONBOARD_SENSORS 1 << 3 // One or more on-board sensors test failed (unable to read from sensor, or sensor reading out of range)
+#define SELF_TEST_ERROR_PSU 1 << 4             // no status message received from PSU module
+#define SELF_TEST_ERROR_BATTERY 1 << 5         // battery voltage out of range (too low or too high)
+#define SELF_TEST_ERROR_TELEMETRY 1 << 6       // no status messagee received from telemetry module
+#define SELF_TEST_ERROR_PLL 1 << 7             // PLL is not locked to PPS signal
+#define SELF_TEST_ERROR_OTHER 1 << 8           // other self-test error (not specified)
 
-typedef uint8_t self_test_result_t;
+typedef uint16_t self_test_result_t;
 
 typedef struct
 {
+    uint32_t mission_time_ms; // time since boot (actually since sync timer start) in milliseconds
     bool psu_state_valid;
     psu_state_t psu_state;
     bool self_test_completed;                // indicates if the self-test has been completed.
@@ -42,6 +44,8 @@ typedef struct
     bool breakaway_continuity; // indicates if the breakaway sense connector has continuity (true) or not (false).
 } vehicle_state_t;
 
+void VehicleState_IncrementMissionTime(uint32_t delta_ms);
+uint32_t VehicleState_GetMissionTime(void);
 bool VehicleState_GetCurrentState(vehicle_state_t *state);
 void VehicleState_SetPSUState(psu_state_t *psu_state);
 bool VehicleState_GetSelfTestResult(self_test_result_t *result);

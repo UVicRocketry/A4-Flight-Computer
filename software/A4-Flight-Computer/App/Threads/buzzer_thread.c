@@ -102,7 +102,7 @@ void buzzer_thread_entry(ULONG thread_input)
       // play a lower tone here if there is a self-test error. The number of tones should be equal to the number of self-test errors.
       if (vehicle_state.self_test_error_bits != SELF_TEST_ERROR_NONE)
       {
-        for (uint8_t i = 0; i < 8; i++)
+        for (uint8_t i = 0; i < 16; i++)
         {
           if (vehicle_state.self_test_error_bits & (1 << i))
           {
@@ -114,7 +114,6 @@ void buzzer_thread_entry(ULONG thread_input)
         }
       }
 
-      BSP_LED_1_TOGGLE();
       BSP_LED_2_TOGGLE();
 
       next_status_time = tx_time_get() + STATUS_PERIOD_MS;

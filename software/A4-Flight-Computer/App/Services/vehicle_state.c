@@ -8,12 +8,23 @@
 #include "vehicle_state.h"
 
 static vehicle_state_t current_vehicle_state = {
+    .mission_time_ms = 0,
     .psu_state_valid = false,
     .psu_state = {0},
     .self_test_completed = false, // TODO: if self-tests happen across multiple tasks, how to track if all self tests are done?
     .self_test_error_bits = 0xFF,    // TODO: all self-test error bits should be set initially, each one should be cleared as the corresponding self-test passes.
     .flight_state_fsm = {0},
 };
+
+void VehicleState_IncrementMissionTime(uint32_t delta_ms)
+{
+    current_vehicle_state.mission_time_ms += delta_ms;
+}
+
+uint32_t VehicleState_GetMissionTime(void)
+{
+    return current_vehicle_state.mission_time_ms;
+}
 
 bool VehicleState_GetCurrentState(vehicle_state_t *state)
 {
