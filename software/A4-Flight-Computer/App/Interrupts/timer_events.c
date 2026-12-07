@@ -4,18 +4,23 @@
  */
 
 #include "timer_events.h"
+#include "sync_pll_thread.h"
+#include "vehicle_state.h"
+#include "a4_flightcomputer_bsp.h"
 
 void TIM_SYNC_Elapsed_IRQHandler(void)
 {
-    // Implementation for TIM_SYNC elapsed interrupt
+    // increment mission time by 1 ms
+    VehicleState_IncrementMissionTime(1U);
+    BSP_Sync_UpdateTimerPeriod();
 }
 
 void TIM_SYNC_Capture_IRQHandler(uint32_t capture_value)
 {
-    // Implementation for TIM_SYNC capture interrupt
+    sync_pll_capture_isr(capture_value);
 }
 
 void TIM_PPS_WDG_Elapsed_IRQHandler(void)
 {
-    // Implementation for TIM_PPS_WDG elapsed interrupt
+    sync_pps_watchdog_isr();
 }

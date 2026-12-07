@@ -558,16 +558,12 @@ static void MX_TIM3_Init(void)
   }
   /* USER CODE BEGIN TIM3_Init 2 */
 
-  // This is the timer for the PPS signal. Start it immediately, along with enabling the timer-up and input-capture interrupts. Output compare will be enabled after the PPS signal is first stabilized.
+  // This is the timer for the PPS signal. Start the timer immediately; input capture starts after the PLL queue is ready, and output PWM starts after the PLL is locked.
   if (HAL_TIM_Base_Start(&htim3) != HAL_OK)
   {
     Error_Handler();
   }
   __HAL_TIM_ENABLE_IT(&htim3, TIM_IT_UPDATE);
-  if (HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_1) != HAL_OK)
-  {
-    Error_Handler();
-  }
 
   /* USER CODE END TIM3_Init 2 */
   HAL_TIM_MspPostInit(&htim3);
@@ -592,7 +588,7 @@ static void MX_TIM6_Init(void)
 
   /* USER CODE END TIM6_Init 1 */
   htim6.Instance = TIM6;
-  htim6.Init.Prescaler = 8000-1;
+  htim6.Init.Prescaler = 24000-1;
   htim6.Init.CounterMode = TIM_COUNTERMODE_UP;
   htim6.Init.Period = 10999;
   htim6.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
