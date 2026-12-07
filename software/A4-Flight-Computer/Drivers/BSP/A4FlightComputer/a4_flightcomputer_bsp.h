@@ -34,6 +34,12 @@ void BSP_LED_2_TOGGLE();
 /* --- Sync Timer and Output --- */
 void BSP_Sync_EnableOutput(void);
 void BSP_Sync_DisableOutput(void);
-void BSP_Sync_SetTimerPeriod(uint16_t period, uint16_t pwm_compare);
+/* Period is Q16.16 timer ticks; the update ISR distributes fractional ticks. */
+void BSP_Sync_SetTimerPeriodQ16(uint32_t period_q16);
+/* Call from the sync timer update ISR to apply the next dithered period. */
+void BSP_Sync_UpdateTimerPeriod(void);
+uint32_t BSP_Sync_EnableInputCapture(void);
+uint32_t BSP_Sync_DisableInputCapture(void);
+void BSP_Sync_ResetWatchdog(void);
 
 #endif /* A4_FLIGHTCOMPUTER_BSP_H */
