@@ -17,6 +17,7 @@
 #define LOCK_ERROR_THRESHOLD 50 // in timer ticks
 #define LOCK_COUNT_THRESHOLD 5U    // number of consecutive captures within the lock error threshold to consider locked
 #define HOLDOVER_MISS_THRESHOLD 5U     // number of consecutive missed captures to consider lost lock
+#define SYNC_PLL_MAX_PPS_INTERVAL_MS 1200U
 #define SYNC_PLL_MIN_PPS_INTERVAL_MS 800U
 
 #define SYNC_PLL_KP 5.0e-4f
@@ -77,7 +78,7 @@ void sync_pll_thread_entry(ULONG thread_input) {
     uint32_t mission_time_ms = capture_mission_time_ms;
     uint32_t mission_time_delta =
         mission_time_ms - pll_status.last_pps_mission_time_ms;
-    if (mission_time_delta < SYNC_PLL_MIN_PPS_INTERVAL_MS) {
+    if (mission_time_delta < SYNC_PLL_MIN_PPS_INTERVAL_MS || mission_time_delta > SYNC_PLL_MAX_PPS_INTERVAL_MS) {
       // Ignore extra edges; keep the last valid PPS as the interval reference.
       continue;
     }
