@@ -685,7 +685,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "A4-Flight-Computer.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
