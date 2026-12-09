@@ -17,7 +17,6 @@
 #define LOCK_ERROR_THRESHOLD 50 // in timer ticks
 #define LOCK_COUNT_THRESHOLD 5U    // number of consecutive captures within the lock error threshold to consider locked
 #define HOLDOVER_MISS_THRESHOLD 5U     // number of consecutive missed captures to consider lost lock
-#define SYNC_PLL_MAX_PPS_INTERVAL_MS 1200U
 #define SYNC_PLL_MIN_PPS_INTERVAL_MS 800U
 
 #define SYNC_PLL_KP 5.0e-4f
@@ -67,18 +66,19 @@ void sync_pll_thread_entry(ULONG thread_input) {
 
   // need to wait for the first capture
   uint32_t capture_mission_time_ms;
-  pll_status.last_pps_capture_value =
-      wait_for_capture(&capture_mission_time_ms);
+  pll_status.last_pps_capture_value = wait_for_capture(&capture_mission_time_ms);
   pll_status.last_pps_mission_time_ms = capture_mission_time_ms;
 
-  BSP_Sync_SetTimerPeriodQ16(
-      (uint32_t)(TIMER_CLOCK_HZ / 1000) << 16);
+  // ensure the timer period is set to the nominal value before starting the loop.
+  BSP_Sync_SetTimerPeriodQ16((uint32_t)(TIMER_CLOCK_HZ / 1000) << 16);
   for (;;) {
     uint16_t capture_value = wait_for_capture(&capture_mission_time_ms);
     uint32_t mission_time_ms = capture_mission_time_ms;
-    uint32_t mission_time_delta =
-        mission_time_ms - pll_status.last_pps_mission_time_ms;
-    if (mission_time_delta < SYNC_PLL_MIN_PPS_INTERVAL_MS || mission_time_delta > SYNC_PLL_MAX_PPS_INTERVAL_MS) {
+
+    uint32_t mission_time_delta = mission_time_ms - pll_status.last_pps_mission_time_ms;
+    int32_t capture_delta = (int32_t)capture_value - (int32_t)pll_status.last_pps_capture_value;
+
+    if (mission_time_delta < SYNC_PLL_MIN_PPS_INTERVAL_MS) {
       // Ignore extra edges; keep the last valid PPS as the interval reference.
       continue;
     }
@@ -86,7 +86,8 @@ void sync_pll_thread_entry(ULONG thread_input) {
     BSP_Sync_ResetWatchdog();
     if (pll_status.pll_miss_count > 0) {
       // we missed a PPS signal, so the delta will be longer than 1000 ms and we should not use this to update the PLL.
-      // we need to receive at least two before normal updates resume, because the first one might be partway through the high-phase of the PPS signal and the next one will be the next rising edge, so we need to wait for the next one to get a full period.
+      // we need to receive at least three before normal updates resume, because the first one might be partway through
+      // the high-phase of the PPS signal and the second one will be the first accurate rising edge, so we need to wait for the third one to get a real period.
       pll_status.last_pps_capture_value = capture_value;
       pll_status.last_pps_mission_time_ms = mission_time_ms;
       pll_status.pll_miss_count--;
@@ -97,8 +98,6 @@ void sync_pll_thread_entry(ULONG thread_input) {
     // PLL update logic:
 
     // Combine the period-count error with the captured phase error.
-    int32_t capture_delta = (int32_t)capture_value - (int32_t)pll_status.last_pps_capture_value;
-
     pll_status.last_pps_mission_time_ms = mission_time_ms;
     pll_status.last_pps_capture_value = capture_value;
 
@@ -121,8 +120,7 @@ void sync_pll_thread_entry(ULONG thread_input) {
       correction = -5000;
     }
 
-    double updated_period =
-        (TIMER_CLOCK_HZ / 1000) + correction; // PI output is an offset from nominal.
+    double updated_period = (TIMER_CLOCK_HZ / 1000) + correction; // PI output is an offset from nominal.
 
     // update lock status
     if (phase_error <= LOCK_ERROR_THRESHOLD && phase_error >= -LOCK_ERROR_THRESHOLD) {
@@ -152,23 +150,30 @@ void sync_pll_thread_entry(ULONG thread_input) {
       VehicleState_ClearSelfTestBit(SELF_TEST_ERROR_PLL);
     }
 
-    char msg[300];
+    uint32_t updated_period_q16 = (uint32_t)(updated_period * 65536.0 + 0.5); // +0.5 to round to nearest int on float to int conversion
+    pll_status.current_timer_period = (uint16_t)(updated_period_q16 >> 16);
+    BSP_Sync_SetTimerPeriodQ16(updated_period_q16);
+
+    char can_payload[32 + 1];
+    snprintf(can_payload, sizeof(can_payload), "02%08X%02X%08X%04X%08X",
+             (unsigned int)mission_time_ms, pll_status.state,
+             (unsigned int)phase_error, (unsigned short)capture_value,
+             (unsigned int)updated_period_q16);
+             
+    // TODO: queue CAN message for PLL status
+
+    char msg[256];
     int len = snprintf(
         msg, sizeof(msg),
-        "\r\n%s time=%6lu, dt=%lu, cap=%u, dcap=%6ld, target=%u, "
-        "count_err=%lld, phase_err=%6lld, error=%6lld, integ=%6lld, corr=%.3f",
+        "%s time=%6lu, dt=%lu, cap=%u, dcap=%6ld, target=%u, "
+        "count_err=%lld, phase_err=%6lld, error=%6lld, integ=%6lld, corr=%.3f, CAN message=%s\r\n",
         (pll_status.state == SYNC_PLL_STATE_INIT) ? "INIT" : (pll_status.state == SYNC_PLL_STATE_LOCKED) ? "LOCK" : (pll_status.state == SYNC_PLL_STATE_DEGRADED) ? "DEGR" : (pll_status.state == SYNC_PLL_STATE_LOS) ? "LOST" : "FALT",
         (unsigned long)mission_time_ms, (unsigned long)mission_time_delta,
         (unsigned)capture_value, (long)capture_delta,
         (unsigned)target_capture_value, (long long)period_count_error,
         (long long)capture_phase_error, (long long)phase_error,
-        (long long)pll_status.phase_integrator, correction);
-    HAL_UART_Transmit(&huart6, (uint8_t *)msg, len, 20);
-
-    uint32_t updated_period_q16 =
-        (uint32_t)(updated_period * 65536.0 + 0.5);
-    pll_status.current_timer_period = (uint16_t)(updated_period_q16 >> 16);
-    BSP_Sync_SetTimerPeriodQ16(updated_period_q16);
+        (long long)pll_status.phase_integrator, updated_period, can_payload);
+    HAL_UART_Transmit(&huart6, (uint8_t *)msg, len, 30);
   }
 }
 
@@ -196,6 +201,11 @@ void sync_pps_watchdog_isr(void) {
   
   pll_status.pll_lock_count = 0;
 
+  if (pll_status.state == SYNC_PLL_STATE_INIT) {
+    // if we're still in INIT, don't change to DEGR or LOS because we haven't even received a PPS signal yet.
+    return;
+  }
+
   if (pll_status.pll_miss_count >= HOLDOVER_MISS_THRESHOLD) {
     pll_status.state = SYNC_PLL_STATE_LOS;
     VehicleState_SetSelfTestBit(SELF_TEST_ERROR_PLL);
@@ -204,6 +214,8 @@ void sync_pps_watchdog_isr(void) {
     pll_status.state = SYNC_PLL_STATE_DEGRADED;
     HAL_UART_Transmit(&huart6, (uint8_t *)"DEGR\r\n", 6, 20);
   }
+  
+    // TODO: queue CAN message for PLL status
 }
 
 static UINT sync_pll_thread_init(void) {

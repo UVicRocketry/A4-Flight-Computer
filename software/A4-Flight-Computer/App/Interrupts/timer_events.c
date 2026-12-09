@@ -13,6 +13,7 @@ void TIM_SYNC_Elapsed_IRQHandler(void)
     // increment mission time by 1 ms
     VehicleState_IncrementMissionTime(1U);
     BSP_Sync_UpdateTimerPeriod();
+    // TODO: queue CAN message for timestamp
 }
 
 void TIM_SYNC_Capture_IRQHandler(uint32_t capture_value)
