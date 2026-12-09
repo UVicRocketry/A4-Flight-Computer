@@ -8,6 +8,7 @@
 #include "a4_flightcomputer_bsp.h"
 #include "main.h"
 #include "vehicle_state.h"
+#include "can.h"
 #include <stdbool.h>
 #include <stdio.h>
 
@@ -28,7 +29,7 @@ static ULONG capture_queue_storage[SYNC_PLL_CAPTURE_QUEUE_DEPTH * 2U];
 extern UART_HandleTypeDef huart6; // TODO uart methods should be in BSP
 
 typedef enum {
-  SYNC_PLL_STATE_INIT,
+  SYNC_PLL_STATE_INIT = 0x00,
   SYNC_PLL_STATE_LOCKED,
   SYNC_PLL_STATE_DEGRADED,
   SYNC_PLL_STATE_LOS,
@@ -114,10 +115,10 @@ void sync_pll_thread_entry(ULONG thread_input) {
     double correction = (SYNC_PLL_KP * phase_error) + (SYNC_PLL_KI * pll_status.phase_integrator);
 
     // avoid overflowing the updated_period (16-bit)
-    if (correction > 5000) {
-      correction = 5000;
-    } else if (correction < -5000) {
-      correction = -5000;
+    if (correction > 500) {
+      correction = 500;
+    } else if (correction < -500) {
+      correction = -500;
     }
 
     double updated_period = (TIMER_CLOCK_HZ / 1000) + correction; // PI output is an offset from nominal.
@@ -154,13 +155,24 @@ void sync_pll_thread_entry(ULONG thread_input) {
     pll_status.current_timer_period = (uint16_t)(updated_period_q16 >> 16);
     BSP_Sync_SetTimerPeriodQ16(updated_period_q16);
 
+    can_msg_sync_pll_t pll_can_msg_payload = {
+        .object_id = CAN_OBJ_ID_SYNC_STATUS,
+        .mission_time_ms = mission_time_ms,
+        .pll_state = (uint8_t)pll_status.state,
+        .phase_error = (uint32_t)phase_error,
+        .capture_value = capture_value,
+        .updated_period_q16 = updated_period_q16
+    };
+
+    can_message_t pll_can_msg = {0};
+    can_build_message(&pll_can_msg, CAN_MSG_ID_FC_RESPONSE, sizeof(pll_can_msg_payload), (uint8_t *)&pll_can_msg_payload);
+    can_queue_message(&pll_can_msg);
+
     char can_payload[32 + 1];
     snprintf(can_payload, sizeof(can_payload), "02%08X%02X%08X%04X%08X",
              (unsigned int)mission_time_ms, pll_status.state,
              (unsigned int)phase_error, (unsigned short)capture_value,
              (unsigned int)updated_period_q16);
-             
-    // TODO: queue CAN message for PLL status
 
     char msg[256];
     int len = snprintf(
@@ -215,7 +227,19 @@ void sync_pps_watchdog_isr(void) {
     HAL_UART_Transmit(&huart6, (uint8_t *)"DEGR\r\n", 6, 20);
   }
   
-    // TODO: queue CAN message for PLL status
+  // TODO: queue CAN message for PLL status
+  can_msg_sync_pll_t pll_can_msg_payload = {
+      .object_id = CAN_OBJ_ID_SYNC_STATUS,
+      .mission_time_ms = VehicleState_GetMissionTime(),
+      .pll_state = (uint8_t)pll_status.state,
+      .phase_error = 0,
+      .capture_value = 0,
+      .updated_period_q16 = (uint32_t)(pll_status.current_timer_period << 16)
+  };
+
+  can_message_t pll_can_msg = {0};
+  can_build_message(&pll_can_msg, CAN_MSG_ID_FC_RESPONSE, sizeof(pll_can_msg_payload), (uint8_t *)&pll_can_msg_payload);
+  can_queue_message(&pll_can_msg);
 }
 
 static UINT sync_pll_thread_init(void) {
