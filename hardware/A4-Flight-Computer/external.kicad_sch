@@ -5,6 +5,382 @@
 	(uuid "2fd2ab83-c81f-4a4e-b165-da63905eb1c7")
 	(paper "A4")
 	(lib_symbols
+		(symbol "6120XX21721_61200621721:6120XX21721_61200621721"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 6.04 0.85 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "IDCx6"
+				(at 6.08 -1.07 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "61200621721:61200621721"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/61200621721_Würth_Elektronik.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Description" "Connector Header Through Hole, Right Angle 6 position 0.100\" (2.54mm)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/61200621721_Würth_Elektronik.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "MANUFACTURER" "Würth Elektronik"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "MPN" "61200621721"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "SOURCE_URL" "https://www.snapeda.com/parts/61200621721/W%25C3%25BCrth+Elektronik+Midcom/view-part/"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(symbol "6120XX21721_61200621721_0_0"
+				(rectangle
+					(start -5.08 2.54)
+					(end 5.08 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(circle
+					(center -2.54 1.27)
+					(radius 0.254)
+					(stroke
+						(width 0.635)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 1.27) (xy -2.54 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -2.54 -1.27)
+					(radius 0.254)
+					(stroke
+						(width 0.635)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -1.27) (xy -2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 1.27)
+					(radius 0.254)
+					(stroke
+						(width 0.635)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -1.27)
+					(radius 0.254)
+					(stroke
+						(width 0.635)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.27) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.27)
+					(radius 0.254)
+					(stroke
+						(width 0.635)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -1.27) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 -1.27)
+					(radius 0.254)
+					(stroke
+						(width 0.635)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 5.08 270)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -5.08 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "A4-Flight-Computer:ESD2CANFD24"
 			(pin_names
 				(offset 0)
@@ -500,251 +876,6 @@
 						)
 					)
 					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector_Generic:Conn_01x05"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x05"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x05_1_1"
-				(rectangle
-					(start -1.27 6.35)
-					(end 1.27 -6.35)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 5.08 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2411,13 +2542,7 @@
 		(uuid "23a9b31f-84d1-45a0-b731-13d669f4c37f")
 	)
 	(junction
-		(at 229.87 101.6)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "262f5ea9-79e3-4458-a20b-c5d469e3ec98")
-	)
-	(junction
-		(at 203.2 85.09)
+		(at 203.2 87.63)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2785b912-5e40-4435-9d52-dd350959712b")
@@ -2465,7 +2590,7 @@
 		(uuid "6ab84514-c7f9-4958-bcde-d21688e335a7")
 	)
 	(junction
-		(at 226.06 85.09)
+		(at 226.06 87.63)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7c83b2c5-b772-4a8f-a13d-dc3bfb2b907c")
@@ -2475,6 +2600,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "879bb991-129b-4181-845f-ff8df333ed48")
+	)
+	(junction
+		(at 200.66 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a13c51d3-71be-4a5f-b95f-8d027b9b70b8")
 	)
 	(junction
 		(at 64.77 119.38)
@@ -2531,10 +2662,10 @@
 		(uuid "ddf613e2-6a9e-40c6-9ba8-ff129e6315fa")
 	)
 	(junction
-		(at 200.66 87.63)
+		(at 248.92 97.79)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e6b059a2-3f32-409f-a459-8f1c65537ca3")
+		(uuid "dfc766ad-f5c3-4bd8-9150-f38a5ee5b27a")
 	)
 	(junction
 		(at 200.66 121.92)
@@ -2565,6 +2696,10 @@
 	(no_connect
 		(at 66.04 83.82)
 		(uuid "39767f66-5fc5-4784-9665-da3b9af938c3")
+	)
+	(no_connect
+		(at 237.49 85.09)
+		(uuid "3b7bd644-0054-4a1b-a373-d00c981773b1")
 	)
 	(no_connect
 		(at 66.04 116.84)
@@ -2662,7 +2797,7 @@
 		(uuid "3d6438d7-44bc-43e2-bc43-c51b2c4b9d2b")
 	)
 	(bus_entry
-		(at 198.12 85.09)
+		(at 198.12 92.71)
 		(size 2.54 2.54)
 		(stroke
 			(width 0)
@@ -2740,16 +2875,6 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 71.12) (xy 203.2 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06c11104-761d-46f1-8f4a-cb43caa91f6a")
-	)
-	(wire
-		(pts
 			(xy 99.06 101.6) (xy 99.06 102.87)
 		)
 		(stroke
@@ -2760,17 +2885,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 101.6) (xy 226.06 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "16e6d464-ae16-4ea0-8149-2009ac981171")
-	)
-	(wire
-		(pts
-			(xy 203.2 85.09) (xy 203.2 119.38)
+			(xy 203.2 71.12) (xy 203.2 119.38)
 		)
 		(stroke
 			(width 0)
@@ -2790,23 +2905,13 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 92.71) (xy 226.06 85.09)
+			(xy 240.03 97.79) (xy 248.92 97.79)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1b3e6aa6-4883-4d9d-90bc-46fb74b98647")
-	)
-	(wire
-		(pts
-			(xy 229.87 92.71) (xy 229.87 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "28bf9ed2-6cbb-4074-8eac-5742cdca433f")
+		(uuid "197b2ca2-24b6-49c7-b37a-984749dac8e0")
 	)
 	(wire
 		(pts
@@ -2840,13 +2945,13 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 87.63) (xy 200.66 87.63)
+			(xy 250.19 95.25) (xy 250.19 87.63)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3204e868-a590-40ea-a9cf-ef9294f44bac")
+		(uuid "320a21bc-4cd9-4077-bed6-a59b8823d8c9")
 	)
 	(wire
 		(pts
@@ -2910,7 +3015,7 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 85.09) (xy 189.23 85.09)
+			(xy 189.23 95.25) (xy 200.66 95.25)
 		)
 		(stroke
 			(width 0)
@@ -2930,7 +3035,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 85.09) (xy 232.41 85.09)
+			(xy 226.06 87.63) (xy 237.49 87.63)
 		)
 		(stroke
 			(width 0)
@@ -3010,16 +3115,6 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 87.63) (xy 193.04 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "67e8d4cd-f5a8-4118-84dd-e48a0c789603")
-	)
-	(wire
-		(pts
 			(xy 64.77 119.38) (xy 64.77 129.54)
 		)
 		(stroke
@@ -3030,7 +3125,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 87.63) (xy 172.72 87.63)
+			(xy 170.18 92.71) (xy 172.72 92.71)
 		)
 		(stroke
 			(width 0)
@@ -3057,6 +3152,16 @@
 			(type default)
 		)
 		(uuid "6bebf1ec-803f-4323-b7d3-96c054f27dc1")
+	)
+	(wire
+		(pts
+			(xy 226.06 87.63) (xy 226.06 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6eab60f1-fa54-465f-8b79-7b792974a4d2")
 	)
 	(wire
 		(pts
@@ -3107,6 +3212,16 @@
 			(type default)
 		)
 		(uuid "78e04e7e-4a19-4e8e-887a-c0f1a8a22e60")
+	)
+	(wire
+		(pts
+			(xy 247.65 90.17) (xy 248.92 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7966c0fd-4e44-401b-81aa-62d9f226b2e7")
 	)
 	(wire
 		(pts
@@ -3180,7 +3295,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 85.09) (xy 226.06 85.09)
+			(xy 203.2 87.63) (xy 226.06 87.63)
 		)
 		(stroke
 			(width 0)
@@ -3220,13 +3335,13 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 101.6) (xy 226.06 101.6)
+			(xy 200.66 95.25) (xy 250.19 95.25)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9ad42589-0df5-4c74-8299-5893b64d0136")
+		(uuid "987db368-9a7e-46b3-ab09-ee7087ed495b")
 	)
 	(wire
 		(pts
@@ -3238,19 +3353,9 @@
 		)
 		(uuid "9bd02931-395c-4c1f-b323-dff8ec227ddc")
 	)
-	(bus
-		(pts
-			(xy 198.12 128.27) (xy 198.12 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9dd8b68f-7626-48c8-b12e-049a5649dad6")
-	)
 	(wire
 		(pts
-			(xy 170.18 90.17) (xy 170.18 87.63)
+			(xy 170.18 95.25) (xy 170.18 92.71)
 		)
 		(stroke
 			(width 0)
@@ -3318,15 +3423,15 @@
 		)
 		(uuid "aa181b07-f1d9-4f99-9d01-2c65e3892f88")
 	)
-	(wire
+	(bus
 		(pts
-			(xy 200.66 87.63) (xy 232.41 87.63)
+			(xy 198.12 73.66) (xy 198.12 128.27)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ac1703c2-a0bd-4857-bfbb-62ffc7e6ecb4")
+		(uuid "af14ca01-de7b-420c-a6c0-adf22ecbeb3a")
 	)
 	(wire
 		(pts
@@ -3360,7 +3465,17 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 90.17) (xy 232.41 90.17)
+			(xy 247.65 85.09) (xy 259.08 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf329800-67cc-417c-a706-2baab7acd072")
+	)
+	(wire
+		(pts
+			(xy 200.66 90.17) (xy 237.49 90.17)
 		)
 		(stroke
 			(width 0)
@@ -3440,6 +3555,16 @@
 	)
 	(wire
 		(pts
+			(xy 250.19 87.63) (xy 247.65 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d919b6d1-8cca-47ea-bb37-a90f376890f4")
+	)
+	(wire
+		(pts
 			(xy 55.88 91.44) (xy 54.61 91.44)
 		)
 		(stroke
@@ -3450,23 +3575,13 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 101.6) (xy 229.87 102.87)
+			(xy 248.92 90.17) (xy 248.92 97.79)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "de502842-74bb-4c19-86d9-f52678ee11d8")
-	)
-	(wire
-		(pts
-			(xy 229.87 92.71) (xy 232.41 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e210a981-0742-4882-8584-1fbcc9d3fdfc")
 	)
 	(wire
 		(pts
@@ -3520,13 +3635,23 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 82.55) (xy 232.41 82.55)
+			(xy 226.06 97.79) (xy 232.41 97.79)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fa72c090-18f9-4059-81a2-3322531a69d2")
+		(uuid "f5d64041-59ce-45c5-af16-b363df7cfd59")
+	)
+	(wire
+		(pts
+			(xy 248.92 97.79) (xy 248.92 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc1cae92-d61b-4910-88ef-aeb6ea6f08db")
 	)
 	(wire
 		(pts
@@ -3549,7 +3674,7 @@
 		(uuid "fe991c89-8e6c-46ba-b127-45bb01d8ca73")
 	)
 	(label "CAN.CAN+"
-		(at 214.63 90.17 0)
+		(at 215.9 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3569,7 +3694,7 @@
 		(uuid "2a46b274-96f7-4a88-9409-992579b70554")
 	)
 	(label "CAN.CAN-"
-		(at 214.63 87.63 0)
+		(at 215.9 95.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3579,17 +3704,17 @@
 		(uuid "37267d50-7449-4804-a6cd-3ae35f9475ba")
 	)
 	(label "6.5V_SENS"
-		(at 220.98 82.55 0)
+		(at 259.08 85.09 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "542c0a99-fb9e-4905-86e3-63c824560230")
 	)
 	(label "SYNC"
-		(at 220.98 85.09 0)
+		(at 215.9 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3713,7 +3838,8 @@
 	)
 	(symbol
 		(lib_id "A4-Flight-Computer:ESD2CANFD24")
-		(at 181.61 87.63 270)
+		(at 181.61 92.71 270)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3723,7 +3849,7 @@
 		(dnp no)
 		(uuid "01508a71-8444-4add-90a5-f728231c690c")
 		(property "Reference" "D7"
-			(at 180.594 78.994 90)
+			(at 180.594 101.346 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3733,7 +3859,7 @@
 			)
 		)
 		(property "Value" "ESD2CANFD24"
-			(at 180.594 81.28 90)
+			(at 180.594 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3743,7 +3869,7 @@
 			)
 		)
 		(property "Footprint" "A4-Flight-Computer:ESD2CANFD24-SOT23"
-			(at 164.846 88.646 0)
+			(at 164.846 91.694 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3765,7 +3891,7 @@
 			)
 		)
 		(property "Description" "24V, 2-Channel ESD Protection Diode"
-			(at 162.814 89.662 0)
+			(at 162.814 90.678 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4112,97 +4238,6 @@
 			(project "A4-Flight-Computer"
 				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/7cc95cf3-f3ec-46bf-b625-eced9e7e84d4"
 					(reference "D9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x05")
-		(at 237.49 87.63 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1e5365b6-e084-4fbe-8c30-5138c4d104d1")
-		(property "Reference" "J6"
-			(at 240.03 86.3599 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Strain Gauges"
-			(at 240.03 88.8999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal"
-			(at 237.49 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 237.49 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 237.49 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "3e3f2142-da34-48d9-9ec2-70c766d46586")
-		)
-		(pin "5"
-			(uuid "64657070-77dc-4093-a190-aea71f6ad826")
-		)
-		(pin "1"
-			(uuid "a0516e4d-40f6-4636-9575-b1a338d19d21")
-		)
-		(pin "4"
-			(uuid "cc9ccb28-8da0-460b-af84-427560a8294c")
-		)
-		(pin "2"
-			(uuid "b7f2ea11-1d8a-497b-b7a0-3985bd32ddfe")
-		)
-		(instances
-			(project "A4-Flight-Computer"
-				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/7cc95cf3-f3ec-46bf-b625-eced9e7e84d4"
-					(reference "J6")
 					(unit 1)
 				)
 			)
@@ -4687,8 +4722,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 229.87 102.87 0)
+		(lib_id "6120XX21721_61200621721:6120XX21721_61200621721")
+		(at 242.57 87.63 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4697,9 +4732,151 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
+		(uuid "6e33c194-9358-4649-8ba4-5731ea8a4bcb")
+		(property "Reference" "J6"
+			(at 242.57 77.47 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "IDCx6"
+			(at 242.57 80.01 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "61200621721:61200621721"
+			(at 242.57 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/61200621721_Würth_Elektronik.pdf"
+			(at 242.57 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Description" "Connector Header Through Hole, Right Angle 6 position 0.100\" (2.54mm)"
+			(at 242.57 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/61200621721_Würth_Elektronik.pdf"
+			(at 242.57 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "MANUFACTURER" "Würth Elektronik"
+			(at 242.57 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "MPN" "61200621721"
+			(at 242.57 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "SOURCE_URL" "https://www.snapeda.com/parts/61200621721/W%25C3%25BCrth+Elektronik+Midcom/view-part/"
+			(at 242.57 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(pin "3"
+			(uuid "420ef248-7356-46aa-bcc4-b85f2cd01c8f")
+		)
+		(pin "5"
+			(uuid "b0b583b0-1811-4fd2-aac9-47933ca77592")
+		)
+		(pin "6"
+			(uuid "632552c4-0a50-478f-8add-d81abd6bb33f")
+		)
+		(pin "4"
+			(uuid "d4c3d82c-05f2-4b24-9624-e7e568e49ab5")
+		)
+		(pin "2"
+			(uuid "72768fb9-3529-4f98-a65c-e16928be979b")
+		)
+		(pin "1"
+			(uuid "a2b2149a-cab1-4701-a46e-067b1edbc9a1")
+		)
+		(instances
+			(project "A4-Flight-Computer"
+				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/7cc95cf3-f3ec-46bf-b625-eced9e7e84d4"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 248.92 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
 		(uuid "86267af1-2b8e-45dd-a0d5-60c8d0cf208b")
 		(property "Reference" "#PWR051"
-			(at 229.87 109.22 0)
+			(at 248.92 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4710,7 +4887,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 229.87 107.95 0)
+			(at 248.92 103.124 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4720,7 +4897,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 229.87 102.87 0)
+			(at 248.92 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4731,7 +4908,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 229.87 102.87 0)
+			(at 248.92 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4742,7 +4919,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 229.87 102.87 0)
+			(at 248.92 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4848,7 +5025,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 170.18 90.17 0)
+		(at 170.18 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4859,7 +5036,7 @@
 		(fields_autoplaced yes)
 		(uuid "8aa67e05-f461-49c5-9d19-21bc4b665670")
 		(property "Reference" "#PWR063"
-			(at 170.18 96.52 0)
+			(at 170.18 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4870,7 +5047,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 170.18 95.25 0)
+			(at 170.18 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4880,7 +5057,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 90.17 0)
+			(at 170.18 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4891,7 +5068,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 90.17 0)
+			(at 170.18 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4902,7 +5079,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 170.18 90.17 0)
+			(at 170.18 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5120,7 +5297,7 @@
 	)
 	(symbol
 		(lib_id "Diode:ESD9B5.0ST5G")
-		(at 226.06 96.52 90)
+		(at 236.22 97.79 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5130,29 +5307,29 @@
 		(dnp no)
 		(uuid "bec40eaa-0b86-42da-bff8-47eb603050f9")
 		(property "Reference" "D13"
-			(at 224.028 94.996 90)
+			(at 230.632 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "ESD9B5.0ST5G"
-			(at 224.028 97.536 90)
+			(at 230.632 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-923"
-			(at 226.06 96.52 0)
+			(at 236.22 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5163,7 +5340,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/ESD9B-D.PDF"
-			(at 226.06 96.52 0)
+			(at 236.22 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5174,7 +5351,7 @@
 			)
 		)
 		(property "Description" "ESD protection diode, 5.0Vrwm, SOD-923"
-			(at 226.06 96.52 0)
+			(at 236.22 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

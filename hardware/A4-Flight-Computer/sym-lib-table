@@ -11,4 +11,5 @@
 	(lib (name "SMTB-0927-TW-R") (type "KiCad") (uri "${KIPRJMOD}/component-library/SMTB_0927_TW_R/SMTB-0927-TW-R.kicad_sym") (options "") (descr ""))
 	(lib (name "MS561101BA03-50") (type "KiCad") (uri "${KIPRJMOD}/component-library/MS561101BA03_50/MS561101BA03-50.kicad_sym") (options "") (descr ""))
 	(lib (name "2026-11-28_23-08-13") (type "KiCad") (uri "${KIPRJMOD}/component-library/ul_MMC5633NJL/2026-11-28_23-08-13.kicad_sym") (options "") (descr ""))
+	(lib (name "6120XX21721_61200621721") (type "KiCad") (uri "${KIPRJMOD}/component-library/61200621721/6120XX21721_61200621721.kicad_sym") (options "") (descr ""))
 )
