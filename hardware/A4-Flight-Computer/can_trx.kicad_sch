@@ -1304,7 +1304,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "03df2359-bba8-4177-91d4-948521371838")
 		(property "Reference" "R21"
@@ -1486,7 +1486,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "31d7e124-110f-4d4a-9790-990ec39c9660")
 		(property "Reference" "R20"
 			(at 152.654 99.06 0)
@@ -1567,7 +1567,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "551bffc1-04ac-43ce-8bd1-3424d30679d5")
 		(property "Reference" "C31"

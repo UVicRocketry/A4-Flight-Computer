@@ -3703,7 +3703,7 @@
 		)
 		(uuid "37267d50-7449-4804-a6cd-3ae35f9475ba")
 	)
-	(label "6.5V_SENS"
+	(label "+V_STRAIN"
 		(at 259.08 85.09 180)
 		(effects
 			(font
@@ -3723,7 +3723,7 @@
 		)
 		(uuid "63efc664-6551-4d2d-90ea-ad1d7a46756c")
 	)
-	(label "6.5V_SENS"
+	(label "+V_STRAIN"
 		(at 105.41 121.92 180)
 		(effects
 			(font
@@ -3733,7 +3733,7 @@
 		)
 		(uuid "78d2beb7-2869-4775-967d-9170c546fb88")
 	)
-	(label "6.5V_SENS"
+	(label "+V_STRAIN"
 		(at 54.61 121.92 0)
 		(effects
 			(font
