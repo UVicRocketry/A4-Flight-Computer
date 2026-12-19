@@ -749,6 +749,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -886,6 +1009,186 @@
 				(pin passive line
 					(at 0 -3.81 90)
 					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C_Polarized_US"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Polarized_US"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor, US symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Polarized_US_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286) (xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 1.778) (xy -1.27 2.794)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -2.032 -1.27)
+					(mid 0 -0.5572)
+					(end 2.032 -1.27)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_Polarized_US_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 3.302)
 					(name ""
 						(effects
 							(font
@@ -1668,7 +1971,7 @@
 		)
 		(uuid "07e49a64-16c8-4393-8bc3-85e967f56e23")
 	)
-	(text "tantalum?"
+	(text "tantalum"
 		(exclude_from_sim no)
 		(at 210.566 103.886 0)
 		(effects
@@ -1763,6 +2066,12 @@
 		(uuid "6d12eef0-b0d7-4e9a-9506-19ec8a368188")
 	)
 	(junction
+		(at 163.83 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "88a96d56-2148-4c55-a164-59ade6cbe715")
+	)
+	(junction
 		(at 88.9 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1779,6 +2088,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "96c6343e-00ba-4ca4-8094-07d63637a954")
+	)
+	(junction
+		(at 176.53 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a693fc44-b528-4bd4-923a-0c6072985038")
 	)
 	(junction
 		(at 210.82 135.89)
@@ -1841,7 +2156,7 @@
 		(uuid "f5d04581-e725-43a4-9f75-121836c0b42c")
 	)
 	(junction
-		(at 166.37 48.26)
+		(at 163.83 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fb76f29b-1e70-4ac9-969f-376f35c4e0bd")
@@ -1881,7 +2196,7 @@
 		(uuid "2596f1f6-d1d5-4d49-b627-f85cc226fc81")
 	)
 	(bus_entry
-		(at 168.91 63.5)
+		(at 166.37 63.5)
 		(size -2.54 -2.54)
 		(stroke
 			(width 0)
@@ -1974,6 +2289,16 @@
 	)
 	(wire
 		(pts
+			(xy 163.83 59.69) (xy 163.83 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c323967-46fc-4cd3-a10e-eb26ef7f98cf")
+	)
+	(wire
+		(pts
 			(xy 113.03 64.77) (xy 113.03 60.96)
 		)
 		(stroke
@@ -2034,7 +2359,7 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 48.26) (xy 176.53 48.26)
+			(xy 163.83 48.26) (xy 176.53 48.26)
 		)
 		(stroke
 			(width 0)
@@ -2044,7 +2369,7 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 57.15) (xy 166.37 60.96)
+			(xy 163.83 57.15) (xy 163.83 59.69)
 		)
 		(stroke
 			(width 0)
@@ -2174,7 +2499,7 @@
 	)
 	(wire
 		(pts
-			(xy 176.53 60.96) (xy 176.53 57.15)
+			(xy 176.53 60.96) (xy 176.53 59.69)
 		)
 		(stroke
 			(width 0)
@@ -2784,6 +3109,16 @@
 	)
 	(wire
 		(pts
+			(xy 176.53 59.69) (xy 176.53 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f01937e5-06fe-4908-b583-6d48fb00649e")
+	)
+	(wire
+		(pts
 			(xy 129.54 59.69) (xy 129.54 60.96)
 		)
 		(stroke
@@ -2844,7 +3179,7 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 46.99) (xy 166.37 48.26)
+			(xy 163.83 46.99) (xy 163.83 48.26)
 		)
 		(stroke
 			(width 0)
@@ -2864,7 +3199,7 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 48.26) (xy 166.37 49.53)
+			(xy 163.83 48.26) (xy 163.83 49.53)
 		)
 		(stroke
 			(width 0)
@@ -2923,7 +3258,7 @@
 		(uuid "21fbeb73-3428-4473-809a-f26966361d40")
 	)
 	(label "SDA"
-		(at 166.37 60.96 90)
+		(at 163.83 60.96 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3141,7 +3476,7 @@
 	)
 	(symbol
 		(lib_id "power:+3.3V")
-		(at 166.37 46.99 0)
+		(at 163.83 46.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3152,7 +3487,7 @@
 		(fields_autoplaced yes)
 		(uuid "1377433f-f85f-46c8-8c5f-007775c27b35")
 		(property "Reference" "#PWR027"
-			(at 166.37 50.8 0)
+			(at 163.83 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3163,7 +3498,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 166.37 41.91 0)
+			(at 163.83 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3173,7 +3508,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 166.37 46.99 0)
+			(at 163.83 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3184,7 +3519,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 166.37 46.99 0)
+			(at 163.83 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3195,7 +3530,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 166.37 46.99 0)
+			(at 163.83 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3486,6 +3821,85 @@
 			(project "A4-Flight-Computer"
 				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/a72c79ee-03c0-4ca3-9ea7-3588e992e58f"
 					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 176.53 59.69 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "299de1f6-23e7-4d6d-beff-a427f8be88cf")
+		(property "Reference" "TP2"
+			(at 181.61 58.4199 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SCL"
+			(at 181.61 60.9599 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 176.53 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 176.53 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 176.53 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "88f13117-2403-4aba-9af9-49609f6fae04")
+		)
+		(instances
+			(project "A4-Flight-Computer"
+				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/a72c79ee-03c0-4ca3-9ea7-3588e992e58f"
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -4386,7 +4800,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
+		(lib_id "Device:C_Polarized_US")
 		(at 210.82 95.25 0)
 		(unit 1)
 		(body_style 1)
@@ -4398,7 +4812,7 @@
 		(fields_autoplaced yes)
 		(uuid "76fecc7a-2f53-4d4d-9569-3bd4a88576c3")
 		(property "Reference" "C18"
-			(at 214.63 93.9799 0)
+			(at 214.63 93.3449 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4409,7 +4823,7 @@
 			)
 		)
 		(property "Value" "1 uF"
-			(at 214.63 96.5199 0)
+			(at 214.63 95.8849 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4420,7 +4834,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 211.7852 99.06 0)
+			(at 210.82 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4441,7 +4855,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Polarized capacitor, US symbol"
 			(at 210.82 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -4948,19 +5362,19 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_US")
-		(at 166.37 53.34 0)
+		(lib_id "Connector:TestPoint")
+		(at 163.83 59.69 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
-		(uuid "e8e56842-78d3-4b8f-8e6d-56dacebc7de6")
-		(property "Reference" "R14"
-			(at 168.91 52.0699 0)
+		(uuid "e4adea80-86d4-4dac-a578-d935f43d8ab9")
+		(property "Reference" "TP1"
+			(at 168.91 58.4199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4970,8 +5384,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7k"
-			(at 168.91 54.6099 0)
+		(property "Value" "SDA"
+			(at 168.91 60.9599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4981,8 +5395,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 167.386 53.594 90)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 163.83 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4993,7 +5407,86 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 166.37 53.34 0)
+			(at 163.83 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 163.83 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "88f13117-2403-4aba-9af9-49609f6fae04")
+		)
+		(instances
+			(project "A4-Flight-Computer"
+				(path "/77c41fe8-4bdd-430f-8bd0-4eb0993317e3/a72c79ee-03c0-4ca3-9ea7-3588e992e58f"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 163.83 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e8e56842-78d3-4b8f-8e6d-56dacebc7de6")
+		(property "Reference" "R14"
+			(at 166.37 52.0699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 166.37 54.6099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 164.846 53.594 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 163.83 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5004,7 +5497,7 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
-			(at 166.37 53.34 0)
+			(at 163.83 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
