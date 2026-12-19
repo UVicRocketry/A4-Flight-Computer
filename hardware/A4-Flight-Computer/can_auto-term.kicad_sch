@@ -3020,7 +3020,7 @@
 				)
 			)
 		)
-		(property "Value" "60R"
+		(property "Value" "60.4R"
 			(at 166.37 87.63 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3608,7 +3608,7 @@
 				)
 			)
 		)
-		(property "Value" "60R"
+		(property "Value" "60.4R"
 			(at 166.37 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)

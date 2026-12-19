@@ -2824,7 +2824,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "250R"
+		(property "Value" "240R"
 			(at 142.24 107.9499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4471,7 +4471,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "100R"
 			(at 204.47 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
